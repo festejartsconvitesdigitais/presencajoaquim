@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Confirmação de Presença</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:#f3f3f3;
+padding:20px;
+}
+
+.container{
+
+max-width:500px;
+margin:auto;
+background:white;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+
+}
+
+.topo{
+
+background:#fff;
+text-align:center;
+padding:20px;
+
+}
+
+.topo img{
+
+width:120px;
+height:120px;
+border-radius:50%;
+object-fit:cover;
+border:6px solid #ffb400;
+
+}
+
+.topo h2{
+
+margin-top:10px;
+color:#2c3e50;
+
+}
+
+.topo p{
+
+color:#ff9800;
+font-weight:bold;
+
+}
+
+.formulario{
+
+padding:25px;
+
+}
+
+label{
+
+font-weight:bold;
+display:block;
+margin-top:18px;
+margin-bottom:8px;
+
+}
+
+input,select{
+
+width:100%;
+padding:15px;
+border-radius:10px;
+border:1px solid #ccc;
+font-size:16px;
+
+}
+
+button{
+
+margin-top:30px;
+width:100%;
+padding:18px;
+background:#28c84d;
+color:white;
+font-size:20px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+
+}
+
+button:hover{
+
+background:#20b543;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="topo">
+
+<img src="foto.jpg">
+
+<h2>Joaquim</h2>
+
+<p>1 aninho</p>
+
+</div>
+
+<div class="formulario">
+
+<label>Seu nome</label>
+
+<input id="nome" placeholder="Digite seu nome">
+
+<label>Nome dos acompanhantes</label>
+
+<input id="acomp" placeholder="Ex.: Maria e João">
+
+<label>Você poderá ir?</label>
+
+<select id="presenca">
+
+<option>Sim</option>
+
+<option>Não</option>
+
+<option>Talvez</option>
+
+</select>
+
+<label>Quantos adultos?</label>
+
+<select id="adultos">
+
+<option>0</option>
+<option>1</option>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+<option>5</option>
+
+</select>
+
+<label>Quantas crianças?</label>
+
+<select id="criancas">
+
+<option>0</option>
+<option>1</option>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+
+</select>
+
+<label>Idade das crianças</label>
+
+<input id="idade" placeholder="Ex.: 3 anos e 6 anos">
+
+<button onclick="enviar()">
+
+Enviar para WhatsApp
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+function enviar(){
+
+let nome=document.getElementById("nome").value;
+
+let acompanhantes=document.getElementById("acomp").value;
+
+let presenca=document.getElementById("presenca").value;
+
+let adultos=document.getElementById("adultos").value;
+
+let criancas=document.getElementById("criancas").value;
+
+let idade=document.getElementById("idade").value;
+
+let texto=
+
+`🎉 *Confirmação de Presença* 🎉
+
+👤 Nome:
+${nome}
+
+👥 Acompanhantes:
+${acompanhantes}
+
+✅ Presença:
+${presenca}
+
+🧑 Adultos:
+${adultos}
+
+🧒 Crianças:
+${criancas}
+
+🎂 Idade das crianças:
+${idade}`;
+
+window.open("https://wa.me/5575981285371?text="+encodeURIComponent(texto));
+
+}
+
+</script>
+
+</body>
+
+</html>
